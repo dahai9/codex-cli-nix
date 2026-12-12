@@ -19,7 +19,7 @@
 }:
 
 let
-  version = "0.157.1";
+  version = "0.177.3";
 
   platformMap = {
     "aarch64-darwin" = "aarch64-apple-darwin";
@@ -39,27 +39,27 @@ let
   nodePlatform = nodePlatformMap.${stdenv.hostPlatform.system} or null;
 
   nativeHashes = {
-    "aarch64-apple-darwin" = "1yllb2jrnz63c9bwsncvgadj2wrc26ld1c8ma0r52vx7nxib2i9w";
-    "x86_64-apple-darwin" = "084s3j8gf404iqdj789gyzr9b41nv8di0r9b3q6vfqjzdf09n6i8";
-    "x86_64-unknown-linux-musl" = "1wja8lqwmcz5mi55bqr7lq0kfywfqlpch5945px3g0cf0a71x379";
-    "aarch64-unknown-linux-musl" = "0lv2n5fv3245r5lv5shz5drym5bvhs0p86wmn97hvzf5q4biqssc";
+    "aarch64-apple-darwin" = "0d5sf15yw99dnlsb3nc6i4p88w2hbp3pnghhc30m2gksajdamc7n";
+    "x86_64-apple-darwin" = "1x5yvi5bfgjz4mxhx5ssf9g5brgpz5l0mqcxg44fjakvi2afr981";
+    "x86_64-unknown-linux-musl" = "06hr7v4dcylnqbn93a7fa9r8cl8vfk6fr1ky50vggki50lm3z65x";
+    "aarch64-unknown-linux-musl" = "1030fh1lix3shhk7wbw63lfd2sfr6zh7i6dcx5x67yccbilmknw8";
   };
 
   # codex >= 0.143 spawns a separate `codex-code-mode-host` binary (found
   # next to the running executable) when "code mode" is enabled. Shipped as its
   # own release asset, so the native build must fetch and install it too.
   codeModeHostHashes = {
-    "aarch64-apple-darwin" = "05432diwyzjklhnr8i8rmjqjzxwb9b3fmpzvr1hmrpvhr79350r8";
-    "x86_64-apple-darwin" = "15hcbdh70m58krxk6lvd9ws2rsvrjkw4j5szax0bpzrqdgyair9z";
-    "x86_64-unknown-linux-musl" = "1z6pfblkkf6523mbkf8h7x5ikavyl69v54nvggp0dg76pfwgj5im";
-    "aarch64-unknown-linux-musl" = "13iipfbmr24g885sshd3amvj5s192syrwc14mmvrm3m9dn044dz8";
+    "aarch64-apple-darwin" = "1mjcfighml1bqwy85mv0wavckiiibz0lwvlpxvhw6z188vxhd1h8";
+    "x86_64-apple-darwin" = "0313232yd19nh91rnjlhdgrjdrs2ghs6bnp610nydkgpqpic6lcw";
+    "x86_64-unknown-linux-musl" = "1khj4l9ijsixpxq17bf1yzsg8c4qyidzvr05pfkrcdq9pdn6v87k";
+    "aarch64-unknown-linux-musl" = "1gjd076k601pfwbi913cxjbrazfgsxn6mmmhgd9c8j1d1apav41f";
   };
 
   nodeOptionalDepHashes = {
-    "darwin-arm64" = "10xj8iik010jknrks1p735mvw31gsdx29hd1w6jckqg5y906c6f5";
-    "darwin-x64" = "1300x5j3ryapqiq56fxfj51zwzxfcjq94q03ifgn331ryl06rckp";
-    "linux-x64" = "1a32476bq6xxbaha77zaypn1qmryf2fis0y7hi4gwfgl81vnf4kz";
-    "linux-arm64" = "0kw2w5q5i8rff2cl9yr2gj9mjcs737lidzp5xif9v9k314n4hgdp";
+    "darwin-arm64" = "0mz3xdyfhafl76kjc3qnq1fgrsajw3nynr922pi9vdlc6lhbxh9n";
+    "darwin-x64" = "1vy8sl402xgzbgx1lcv60sqw8701d8n8hbbs576d7b53pjxjj8bb";
+    "linux-x64" = "0260hw0h9ngqjqbvqf99w8w8yqxi52j0nng0wxvj6pjfqzi3n1qz";
+    "linux-arm64" = "1pci1a2gd50ablsank8pzs6ch8vnm9np7sbw63g2wc5n240mmqmh";
   };
 
   nativeBinaryUrl = "https://github.com/openai/codex/releases/download/rust-v${version}/codex-${platform}.tar.gz";
@@ -81,7 +81,7 @@ let
   npmTarball = if runtime == "node" then
     fetchurl {
       url = "https://registry.npmjs.org/@openai/codex/-/codex-${version}.tgz";
-      sha256 = "0wsvizx53v5ycxq7lgzld06din3ad6zyi73dhbhvfx249ya2lgl1";
+      sha256 = "1331j8q1ydyb0l7992d0kbm2wqj5nyx7f7hwkz76pkc4hdffpjrv";
     }
   else null;
 
